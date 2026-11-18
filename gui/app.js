@@ -4324,11 +4324,8 @@ document.addEventListener('DOMContentLoaded', () => {
     imprimirEnConsola('c-info', `[ARCHIVO] Archivo de demostración ${estado.nombreArchivoCargado} cargado.`);
   });
 
-  elementos.botonAbrirArchivoMenu.addEventListener('click', () => elementos.selectorArchivoGcode.click());
-  elementos.selectorArchivoGcode.addEventListener('change', (evento) => {
-    const archivo = evento.target.files[0];
+  function cargarArchivoGcode(archivo) {
     if (!archivo) return;
-    evento.target.value = '';
     if (estado.enEjecucion) {
       imprimirEnConsola('c-error', '[ARCHIVO] Detenga el programa antes de cargar otro archivo.');
       return;
@@ -4368,6 +4365,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
     lector.readAsText(archivo);
+  }
+
+  elementos.botonAbrirArchivoMenu.addEventListener('click', () => elementos.selectorArchivoGcode.click());
+  elementos.selectorArchivoGcode.addEventListener('change', (evento) => {
+    const archivo = evento.target.files[0];
+    evento.target.value = '';
+    cargarArchivoGcode(archivo);
+  });
+
+  // Soporte Drag and Drop para arrastrar y soltar archivos G-code (.nc, .gcode, .gc, etc.) directamente en la ventana
+  window.addEventListener('dragover', (evento) => {
+    evento.preventDefault();
+    if (evento.dataTransfer) {
+      evento.dataTransfer.dropEffect = 'copy';
+    }
+  });
+
+  window.addEventListener('drop', (evento) => {
+    evento.preventDefault();
+    if (evento.dataTransfer && evento.dataTransfer.files && evento.dataTransfer.files.length > 0) {
+      const archivo = evento.dataTransfer.files[0];
+      cargarArchivoGcode(archivo);
+    }
   });
 
   elementos.botonMenuHoming.addEventListener('click', () => {
@@ -4709,7 +4729,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const enlace = document.createElement('a');
       enlace.href = URL.createObjectURL(blob);
       const nombre = document.getElementById('lbl-loaded-filename').textContent || 'programa.nc';
-      enlace.download = nombre.endsWith('.nc') || nombre.endsWith('.gcode') ? nombre : `${nombre}.nc`;
+      enlace.download = /\.(nc|gcode|gc|ngc|tap|cnc|g|txt)$/i.test(nombre) ? nombre : `${nombre}.nc`;
       enlace.click();
       imprimirEnConsola('c-system', `[ARCHIVO] Programa guardado como ${enlace.download}.`);
     });

@@ -29,7 +29,7 @@
         <button class="menu-btn" type="button">Archivo</button>
         <div class="dropdown-menu">
           <button class="dropdown-item" id="btn-menu-open-file"
-            title="RF-02 / C.U-02-01: Carga y parsea un archivo de código G (.nc, .gcode) desde disco"><i
+            title="RF-02 / C.U-02-01: Carga y parsea un archivo de código G (.nc, .gcode, .gc, .ngc, .tap) desde disco"><i
               class="fa-solid fa-folder-open"></i> Abrir Archivo G-Code... <span class="shortcut">Ctrl+O</span></button>
           <button class="dropdown-item" id="btn-menu-load-sample"
             title="Carga el programa de prueba didáctico de corte láser (corte laser.nc)"><i
@@ -1914,7 +1914,7 @@
                   <h4>Cargar Archivo de Maquinado</h4>
                   <p>Presione el botón <b>"Abrir Archivo G-Code"</b> en la barra superior o utilice el atajo rápido
                     <code>Ctrl + O</code>. Seleccione un archivo con extensión <code>.nc</code>, <code>.gcode</code>,
-                    <code>.tap</code> o <code>.ngc</code>.</p>
+                    <code>.gc</code>, <code>.tap</code> o <code>.ngc</code>.</p>
                 </div>
               </div>
               <div class="manual-step-item">
@@ -2556,7 +2556,7 @@
           <!-- Step 3: Carga de G-Code & Visualizador -->
           <div class="tutorial-pane" id="tutorial-pane-3">
             <h3><i class="fa-solid fa-cube"></i> Paso 3: Carga de Archivos G-Code y Visualizador 3D</h3>
-            <p>Importa archivos con extensión <code>.nc</code> o <code>.gcode</code>. El sistema validará la sintaxis y
+            <p>Importa archivos con extensión <code>.nc</code>, <code>.gcode</code>, <code>.gc</code> o <code>.ngc</code>. El sistema validará la sintaxis y
               renderizará la trayectoria en el lienzo gráfico (RF-02, RF-04).</p>
             <div class="tutorial-tips-grid">
               <div class="tutorial-tip-card">
@@ -2641,7 +2641,7 @@
   </aside>
 
   <!-- Hidden File Input for loading G-Code files -->
-  <input type="file" id="file-input-gcode" accept=".nc,.gcode,.tap,.ngc" class="hidden">
+  <input type="file" id="file-input-gcode" accept=".nc,.gcode,.gc,.ngc,.tap,.cnc,.g,.txt" class="hidden">
 
   <!-- Core JavaScript modules & IPC Bridge -->
   <script src="qwebchannel.js"></script>
