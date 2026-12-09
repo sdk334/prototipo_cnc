@@ -1,5 +1,9 @@
 # CNC Basic v1.0 - Interfaz de Control CNC Educativa
 
+**[Abrir simulador CNC en el navegador](https://sdk334.github.io/portfolio-demos/try/cnc/)**
+
+En el menú **Archivo**, carga **corte laser.nc (Demo)** para inspeccionar el G-code y la trayectoria. El navegador ejecuta la interfaz con el simulador virtual. La aplicación de escritorio añade el puente de Python y la comunicación serie con GRBL.
+
 **Trabajo Terminal 2026-B072: “Interfaz de control para máquinas CNC con fines educativos”**  
 **Instituto Politécnico Nacional - Escuela Superior de Cómputo (ESCOM)**
 
